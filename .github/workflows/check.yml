@@ -27,9 +27,6 @@ jobs:
           ./gitleaks detect --source . --redact -v
       - name: 装依赖
         run: python3 -m pip install pyyaml requests pytest openpyxl
-      - name: tongchou 测试
-        working-directory: tongchou
-        run: python3 -m pytest -q -p no:cacheprovider tests
       - name: xuqiu 测试
         run: python3 -m pytest -q -p no:cacheprovider xuqiu/tests
       - name: zhixing 测试

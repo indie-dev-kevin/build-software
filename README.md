@@ -1,52 +1,48 @@
-# Skills
+# Software development skills for Claude Code
 
-> **这一版停在 2026-12，不再更新，留着给大家看思路。** 我一直在用、持续更新的版本在添达 Pro 会员的私有仓库里，开通入口在 [添达 AI ·「我的」](https://ai.tianda.studio/me/)。
+> **This public version is a December 2026 snapshot and is no longer updated.** The continuously updated version is in a private repo for Tianda Pro members ([join here](https://ai.tianda.studio/me/)).
 
-> **In English:** a December 2026 snapshot of the Claude Code skills I use to ship software with AI agents: orchestration (`tongchou`), design (`sheji`), spec (`xuqiu`), build (`zhixing`) and client acceptance (`yanshou`). This public version is frozen and the docs are in Chinese. More about me: [tianda.studio](https://tianda.studio/).
+Four Claude Code skills that take a software project from the first conversation with a client to signed-off delivery, with AI agents doing most of the work. I use them for my own products and for client projects.
 
-2026-12 时我日常在用的 AI 工作流 Skill。每个目录是一个 Skill，可以直接装进 Claude Code。
+The skills' instructions (`SKILL.md`) and templates are in Chinese. Claude reads them fine whatever language you chat in.
 
-配套的用法说明写在 [添达 AI](https://ai.tianda.studio)。
-
-| Skill | 做什么 |
+| Skill | What it does |
 |---|---|
-| [统筹 `tongchou`](tongchou/) | 让 Claude 只管目标、计划、复核和汇报，把写代码、调研、看图、写文案按路由派给 Codex、Gemini、Claude 无头模式等。额度用完自动换人，删除可恢复，复核自动换另一家模型 |
-| [设计 `sheji`](sheji/) | 固定 6 步做设计：简报 → 现场调研 → 2–3 个高保真方向让你挑 → 定稿规范 → 关键页 → 自检和独立看图复核。带截图、遮字并排检查的脚本，覆盖小程序、管理后台、iPhone App、静态网站 |
-| [需求拆解 `xuqiu`](xuqiu/) | 开工前一次拆透：合同功能清单 + 方案 + 沟通记录 → 逐条需求 → PRD、决策账、结构化蓝图（流程 / 状态 / 字段 / 权限 / 接口，带稳定锚）→ 带断言的 ticket → 任务计划。维护期改口径只改正文、记决策账，不叠补丁 |
-| [代码执行 `zhixing`](zhixing/) | 按 xuqiu 的 ticket 和任务计划执行：调度者先写验收测试并锁定（必须先红），代码派给 Codex 等执行者在独立 worktree 里并行写，调度者串行验证合并，阶段末独立 QA，返工只补测 |
-| [验收测试 `yanshou`](yanshou/) | 甲方在在线表格（默认飞书电子表格）里提问题，AI 拉取、看截图复述、分类、批量修复、独立复核、部署，再在表格里写「已处理 / 待您确认 / 未解决」之一 |
+| [`xuqiu`](xuqiu/) · spec | Breaks a project down once, before any code: contract feature list + proposal + meeting notes → numbered requirements → PRD, decision log and a structured blueprint (flows, states, fields, permissions, APIs, all with stable anchors) → tickets with assertions → task plan. Later changes edit the docs and the decision log instead of piling up patches. |
+| [`sheji`](sheji/) · design | A fixed 6-step design process: brief → live research → 2–3 high-fidelity directions to choose from → design spec → key pages → self-check and an independent visual review. Includes screenshot and side-by-side scripts. Covers WeChat mini programs, admin dashboards, iPhone apps and static websites. |
+| [`zhixing`](zhixing/) · build | Runs the tickets and task plan from `xuqiu`. The lead writes acceptance tests first and locks them (they must fail first), coding agents such as Codex work in parallel git worktrees, the lead verifies and merges one at a time, and each phase ends with independent QA. |
+| [`yanshou`](yanshou/) · acceptance | The client logs issues in a shared online sheet (Feishu Sheets by default). AI pulls them, restates each one from its screenshot, triages, fixes in batches, gets an independent review, deploys, and writes one of "fixed / please confirm / not resolved" back to the sheet. |
 
-五个可以单独用，也可以串成一条线：**需求拆解 → 设计 → 代码执行 → 验收测试**，统筹负责把写代码、调研、看图这些活分派给别的模型。
+Use any of them on its own, or chain them: **spec → design → build → acceptance**.
 
-## 安装
+Coding, research and visual checks are dispatched to other models through [`tongchou`](https://github.com/indie-dev-kevin/tongchou), the orchestrator skill, which now lives in its own repo. `zhixing`'s parallel mode dispatches its coding tasks through it; the other skills work without it.
+
+## Install
 
 ```bash
 git clone https://github.com/indie-dev-kevin/skills.git
+git clone https://github.com/indie-dev-kevin/tongchou.git ~/.claude/skills/tongchou   # for zhixing's parallel mode
 mkdir -p ~/.claude/skills
-for s in tongchou sheji xuqiu zhixing yanshou; do ln -s "$PWD/skills/$s" ~/.claude/skills/$s; done
+for s in sheji xuqiu zhixing yanshou; do ln -s "$PWD/skills/$s" ~/.claude/skills/$s; done
 ```
 
-用软链接装，以后 `git pull` 就能拿到更新。只想要其中几个，把循环里的名字删掉；zhixing 会调用同级目录下 xuqiu 的检查脚本，要一起装。装好后先读各 Skill 的 `SKILL.md`，统筹有一节「第一次用」。
+Symlinks let `git pull` bring in updates. To install only some skills, drop names from the loop. `zhixing` calls `xuqiu`'s check scripts from the sibling folder, so install those two together. Start with each skill's `SKILL.md`.
 
-## 要求
+## Requirements
 
-- 统筹、需求拆解、代码执行、验收测试：Python 3.10+，`pip install pyyaml requests`
-- 验收测试的飞书适配器：飞书命令行 `lark-cli`（用别的表格平台就不需要）
-- 设计的截图脚本：Node 22+，本机有 Chrome、Chromium 或 Edge
-- 至少一个执行者：[Codex CLI](https://github.com/openai/codex)、Claude Code（`claude -p`）或 agy（Gemini）。没有的在 `routing.yaml` 里删掉就行
+- `xuqiu`, `zhixing`, `yanshou`: Python 3.10+ and `pip install pyyaml requests`
+- `yanshou`'s Feishu adapter: the Feishu CLI `lark-cli` (not needed if you use another sheet platform)
+- `sheji`'s screenshot scripts: Node 22+ and a local Chrome, Chromium or Edge
+- `zhixing` in parallel mode: at least one coding agent set up in `tongchou`: [Codex CLI](https://github.com/openai/codex), Claude Code (`claude -p`) or Gemini via `agy`
 
-## 改动
+## How this public version is made
 
-这个公开仓库已冻结，之后的调整只进 Pro 版。
+I use these skills every day on my own machine; this repo is a scrubbed copy.
 
-## 公开版怎么来的
+- `publish.yaml` lists which skills are published and which files are left out (old archives, real project examples, project details in changelogs).
+- `scripts/sync.py` exported from my local copies, rewrote local names and paths, and three-way merged with this repo. The repo is now frozen, so it no longer runs.
+- `scripts/check-private.py` runs before each commit (`.githooks/pre-commit`) and in CI to catch local paths, emails, IPs, keys and custom private words. CI also scans the full history with gitleaks.
 
-这些 Skill 我本机一直在用，公开版是它们的脱敏副本：
-
-- `publish.yaml` 写公开哪些 Skill、哪些文件不公开（旧版存档、真实项目实例、改动记录里的项目细节）。
-- `scripts/sync.py` 从本机副本导出，按本机规则改写（名字、路径、项目名），再和公开版三方合并：源头的改动合进来，公开版手改过的地方保留，同一处两边都改就留冲突给人处理。
-- `scripts/check-private.py` 在提交前（`.githooks/pre-commit`）和 CI 里查本机路径、邮箱、IP、密钥和自定义敏感词；CI 另用 gitleaks 扫全部提交历史。
-
-## 许可
+## License
 
 MIT

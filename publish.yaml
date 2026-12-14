@@ -3,9 +3,7 @@
 # 统一不公开：旧版存档、真实项目实例、改动记录里的项目细节、备份。
 # manual：公开版是人工提炼的（源头是带日期和原话的个人记录），同步时不自动合并，只给 diff。
 skills:
-  tongchou:
-    exclude:
-      - tests/test_docs.py        # 依赖本机配置仓库里的检查脚本
+  # tongchou 已拆到独立仓库 indie-dev-kevin/tongchou（2026-12-13）
   sheji:
     exclude:
       - references/skill-before-*

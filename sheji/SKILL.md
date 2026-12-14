@@ -127,7 +127,7 @@ node "$shoot" --stitch "$shots/a-masked.png" --label A --stitch "$shots/b-masked
 ## 交给开发
 
 - 开发任务只引用 DESIGN.md 里和本页相关的部分 + 本页高保真文件，不把整份调研塞进去。
-- 用[统筹](../tongchou/)派别的模型写代码时，把 DESIGN.md 和对应页面 HTML 一起写进任务书。
+- 用[统筹](https://github.com/indie-dev-kevin/tongchou)派别的模型写代码时，把 DESIGN.md 和对应页面 HTML 一起写进任务书。
 
 ## 怎么改进这个 skill
 
