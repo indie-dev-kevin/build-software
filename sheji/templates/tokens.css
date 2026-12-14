@@ -1,0 +1,148 @@
+/* 设计变量。复制到产品里（设计阶段放 doc/design/tokens.css），规范见 skills/sheji/spec.md。
+   名字和刻度不改。标「旋钮」的值每个产品在定风格时定一次。页面和组件只许用这里的变量，不直接写数值。
+   用 Tailwind v4 的项目：把这些值写进 @theme，并用 --color-*: initial 清掉默认色板。 */
+:root {
+  /* 旋钮 1 字体：西文和数字的字体放最前面，中文用系统字体 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* 旋钮 2 圆角：刻度固定，三个角色各取哪一档可以换 */
+  --radius-2: 2px; --radius-4: 4px; --radius-6: 6px; --radius-8: 8px; --radius-12: 12px; --radius-16: 16px; --radius-full: 999px;
+  --radius-control: var(--radius-6);
+  --radius-card: var(--radius-12);
+  --radius-panel: var(--radius-16);
+
+  /* 旋钮 3 中性色：墨色带一点冷或暖，不用纯黑；底色不用纯白也可以 */
+  --ink-rgb: 16 24 40;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --fill: rgb(var(--ink-rgb) / 0.04);
+  --fill-hover: rgb(var(--ink-rgb) / 0.07);
+
+  /* 旋钮 4 强调色：只用在主操作、链接、选中和焦点 */
+  --brand: #1d4ed8;
+  --brand-hover: #1a43bd;
+  --brand-active: #16389e;
+  --brand-soft: #eef3ff;
+  --on-brand: #ffffff;
+
+  /* 文字四级：同一种墨色的不同深浅 */
+  --text-1: rgb(var(--ink-rgb) / 0.9);
+  --text-2: rgb(var(--ink-rgb) / 0.72);
+  --text-3: rgb(var(--ink-rgb) / 0.6);
+  --text-disabled: rgb(var(--ink-rgb) / 0.26);
+  --border: rgb(var(--ink-rgb) / 0.14);
+  --divider: rgb(var(--ink-rgb) / 0.08);
+  --focus: var(--brand);
+
+  /* 状态色：实底、浅底 */
+  --success: #15803d; --success-soft: #ecfdf3;
+  --warning: #b45309; --warning-soft: #fff7e6;
+  --danger: #dc2626; --danger-soft: #fef2f2;
+
+  /* 间距：只用这些 */
+  --space-2: 2px; --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px; --space-24: 24px;
+  --space-32: 32px; --space-40: 40px; --space-48: 48px; --space-64: 64px; --space-80: 80px; --space-96: 96px;
+
+  /* 字号，舒展档（展示页、阅读页、C 端网页）。行高 = 字号 + 8，大标题收紧 */
+  --fs-caption: 12px; --lh-caption: 20px;
+  --fs-small: 14px;   --lh-small: 22px;
+  --fs-body: 16px;    --lh-body: 24px;
+  --fs-h4: 20px;      --lh-h4: 28px;
+  --fs-h3: 24px;      --lh-h3: 32px;
+  --fs-h2: 32px;      --lh-h2: 40px;
+  --fs-h1: 40px;      --lh-h1: 52px;
+  --fs-display: 56px; --lh-display: 68px; /* 只给展示页，一页一次 */
+  --fs-prose: 17px;   --lh-prose: 1.75;   /* 长文正文 */
+  --measure: 38em;                         /* 长文一行最多 38 个字 */
+
+  --fw-regular: 400; --fw-medium: 500; --fw-bold: 600;
+
+  /* 旋钮 6 疏密：控件高度和页面留白 */
+  --control-h: 40px; --control-h-sm: 32px; --control-h-lg: 48px;
+  --container: 1200px;
+  --gutter: var(--space-24);
+  --section: var(--space-96);
+
+  /* 阴影三档：贴着的、浮起的、弹出的 */
+  --shadow-1: 0 1px 2px rgb(var(--ink-rgb) / 0.06), 0 1px 1px rgb(var(--ink-rgb) / 0.04);
+  --shadow-2: 0 4px 12px rgb(var(--ink-rgb) / 0.08), 0 1px 3px rgb(var(--ink-rgb) / 0.06);
+  --shadow-3: 0 16px 40px rgb(var(--ink-rgb) / 0.14), 0 4px 12px rgb(var(--ink-rgb) / 0.08);
+
+  /* 动画三档 */
+  --dur-1: 100ms; --dur-2: 200ms; --dur-3: 300ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 紧凑档（工具、管理后台）：在 <html data-density="compact"> 上打开 */
+[data-density="compact"] {
+  --fs-small: 12px; --lh-small: 20px;
+  --fs-body: 14px;  --lh-body: 22px;
+  --fs-h4: 16px;    --lh-h4: 24px;
+  --fs-h3: 20px;    --lh-h3: 28px;
+  --fs-h2: 24px;    --lh-h2: 32px;
+  --fs-h1: 24px;    --lh-h1: 32px;
+  --control-h: 32px; --control-h-sm: 24px; --control-h-lg: 40px;
+  --gutter: var(--space-16);
+  --section: var(--space-32);
+}
+
+/* 手机：标题降一档，留白收小 */
+@media (max-width: 640px) {
+  :root { --fs-h2: 24px; --lh-h2: 32px; --fs-h1: 32px; --lh-h1: 40px; --fs-display: 40px; --lh-display: 52px; --gutter: var(--space-20); --section: var(--space-64); --control-h: 44px; }
+}
+
+/* 深色：只改指向，不改名字 */
+[data-theme="dark"] {
+  --ink-rgb: 240 244 250;
+  --bg: #111418; --surface: #181c21;
+  --fill: rgb(var(--ink-rgb) / 0.06); --fill-hover: rgb(var(--ink-rgb) / 0.1);
+  --brand-soft: rgb(var(--ink-rgb) / 0.08);
+  --shadow-1: none; --shadow-2: none; --shadow-3: 0 0 0 1px rgb(var(--ink-rgb) / 0.12);
+}
+
+/* ---- 基础零件：状态要齐 ---- */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--text-1); font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-sans); -webkit-font-smoothing: antialiased; text-autospace: normal; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; padding: 0; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--fw-bold); text-wrap: balance; }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+h4 { font-size: var(--fs-h4); line-height: var(--lh-h4); }
+.display { font-size: var(--fs-display); line-height: var(--lh-display); }
+.lead { font-size: var(--fs-h4); line-height: var(--lh-h4); color: var(--text-2); }
+.small { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-2); }
+.caption { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--text-3); }
+.prose { max-width: var(--measure); font-size: var(--fs-prose); line-height: var(--lh-prose); }
+.prose p + p { margin-top: var(--space-16); }
+.num { font-variant-numeric: tabular-nums; }
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); height: var(--control-h); padding: 0 var(--space-16); border: 1px solid transparent; border-radius: var(--radius-control); background: var(--brand); color: var(--on-brand); font: var(--fw-medium) var(--fs-body)/1 var(--font-sans); white-space: nowrap; cursor: pointer; transition: background var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out); }
+.btn:hover { background: var(--brand-hover); text-decoration: none; }
+.btn:active { background: var(--brand-active); }
+.btn.secondary { background: var(--surface); color: var(--text-1); border-color: var(--border); }
+.btn.secondary:hover { background: var(--fill); }
+.btn.secondary:active { background: var(--fill-hover); }
+.btn.ghost { background: transparent; color: var(--text-2); }
+.btn.ghost:hover { background: var(--fill); color: var(--text-1); }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--fill); color: var(--text-disabled); border-color: transparent; cursor: not-allowed; }
+.btn[aria-busy="true"] { opacity: 0.7; cursor: progress; }
+
+.field { display: grid; gap: var(--space-8); }
+.field > label { font-size: var(--fs-small); line-height: var(--lh-small); font-weight: var(--fw-medium); }
+.input { height: var(--control-h); padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface); color: var(--text-1); font: inherit; transition: border-color var(--dur-1) var(--ease-out); }
+textarea.input { height: auto; padding: var(--space-12); }
+.input::placeholder { color: var(--text-3); }
+.input:hover { border-color: var(--text-3); }
+.input:focus-visible { border-color: var(--focus); outline-offset: 0; }
+.input:disabled { background: var(--fill); color: var(--text-disabled); }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.field > .error { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--danger); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

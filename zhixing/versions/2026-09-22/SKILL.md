@@ -5,7 +5,7 @@ description: 按 xuqiu 的需求、ticket 和任务计划执行软件开发：�
 
 # 执行 zhixing（release 2026-09-22，2026-11-24 加入并行模式）
 
-读者是执行这个 skill 的模型（Claude、Codex 或其他）。照返回的 `action` 找到下面对应的一节，按顺序执行。执行时只看本文件和返回的 JSON。
+读者是执行这个 skill 的模型（Claude、Codex 或其他）。照返回的 `action` 找到下面对应的一节，按顺序执行。原因和历史在 `reference/`，执行时不用读。
 
 ## 1. 术语（全文只用这些词，意思固定）
 
@@ -57,25 +57,9 @@ Z="$HOME/.claude/skills/zhixing/versions/2026-09-22/scripts"
 
 ## 4. 每个 action 怎么做
 
-### `parallel`（workflow.json 有 `parallel` 段时）
+### `parallel`
 
-返回字段：`dispatch`、`write_tests`、`verify`、`running`、`waiting_verify`、`deferred`、`free_slots`。按这个顺序处理：
-
-1. **dispatch** 里每一项（已锁测试、无冲突、有空位）：
-   - `git -C <root> worktree add <worktree> -b <branch> HEAD`；重试的票（`retry > 0`）worktree 已存在，跳过这步。
-   - `task_state.py claim --ticket <id> --worktree <worktree> --branch <branch>`
-   - 按 `templates/codex-impl-task.md` 写任务书，**后台**派出：`python3 ~/.claude/skills/tongchou/scripts/dispatch.py code --cd <worktree> --prompt <任务书> --task <id> --out <ws>/waves/impl/<id>.md`
-2. **write_tests** 里每一项：按 `templates/acceptance-tests.md` 写验收测试 → `git commit` 到 integration → `workflow.py stamp ...` → `workflow.py accept --ticket <id> --environment <env> --artifact-manifest <m> --expect-red`，返回 `status: red` 才 `task_state.py tests lock --ticket <id> --red-json <red_json>`。返回 `not_red` 就重写 `green` 列出的测试。
-3. **verify** 里的一项（一次只有一张）：
-   1. `git -C <worktree> rebase <integration 分支>`；有冲突则把冲突交回 executor 处理（同一 worktree），不要自己改业务代码。
-   2. `workflow.py lock-check --ticket <id>`。调度者核对 diff 后，可用 `--waive-same-module --reason <至少 10 字理由>` 放行同模块越界。跨模块、改锁定测试、越界命中其他进行中票或带 `exclusive` 标签的票仍失败，执行 `set --ticket <id> --status failed --note <原因>`，把原因交回 executor。
-   3. 看 diff（`git diff <integration>...<branch>`），确认与票面一致、没有删测试或写死结果。
-   4. `git -C <root> merge --no-ff <branch>` → 构建 → `workflow.py stamp` → `workflow.py accept --ticket <id> ...`。启用 `qa.replay_related` 时带 `--replay-related`，处理规则同下。
-   5. 全绿 → `task_state.py set --ticket <id> --status done --accept-json <a> --lock-check-json <l> --note <下游要知道的事>` → `git worktree remove <worktree>`。
-   6. 红 → `git -C <root> reset --hard ORIG_HEAD`（只撤销刚才这次合并）→ `set --status failed --note <失败输出摘要>`，失败输出原样交回 executor。同一张票失败两次，脚本会自动置 `escalated`。
-4. 三个列表都空、`running` 非空：等后台 executor 结束。收到它的报告后 `task_state.py impl-report --ticket <id> --report <报告文件>`。executor 报告失败或超时也照做，然后在 verify 环节判定。
-
-executor 的报告只是线索，不是结论。是否完成只看第 3 步的机器检查和 accept。
+并行模式（多张票各开一个 worktree 同时派给执行者，调度者串行验证合并）在 Pro 版。免费版的 `workflow.json` 不写 `parallel` 段，按下面的单票模式一次做一张。
 
 ### `impl`（没有 `parallel` 段：单票模式）
 
@@ -142,5 +126,5 @@ executor 的报告只是线索，不是结论。是否完成只看第 3 步的�
 ## 6. 测试和改进
 
 - 自测：`"$PY" "$Z/test_workflow.py" -q && "$PY" "$Z/test_parallel.py" -q`（只用临时目录）。
-- 时间记录在 `<ws>/waves/events.jsonl`。项目结束后统计墙钟、关键路径、首轮 QA 通过率、返工轮数，结论写进项目复盘，用来调下一次的票切法和并行宽度。
+- 时间记录在 `<ws>/waves/events.jsonl`。项目结束后统计墙钟、关键路径、首轮 QA 通过率、返工轮数，结论写进 `reference/` 和 `CHANGELOG.md`。
 - 设计说明：`freelance/doc/2026-11-24-执行改版-设计.md`。

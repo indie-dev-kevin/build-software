@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>风格样张 甲</title>
+<!-- 风格样张：一个方向一份。上半是主页面的第一屏（构图每个方向自己定，下面这个只是占位），下半是零件。
+     全部换成这个产品的真文案；tokens.css 里只改标「旋钮」的值。工具和后台在 <html> 加 data-density="compact"。 -->
+<link rel="stylesheet" href="tokens-a.css">
+<style>
+.wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+.nav { display: flex; align-items: center; gap: var(--space-32); height: var(--space-64); }
+.nav .brand { font-weight: var(--fw-bold); color: var(--text-1); margin-right: auto; }
+.nav a { color: var(--text-2); font-size: var(--fs-small); }
+.first { display: grid; grid-template-columns: 5fr 6fr; gap: var(--space-64); align-items: center; padding: var(--space-80) 0 var(--section); }
+.first .lead { margin-top: var(--space-16); }
+.first .acts { display: flex; gap: var(--space-12); margin-top: var(--space-32); }
+.visual { aspect-ratio: 4 / 3; border-radius: var(--radius-panel); background: var(--fill); display: grid; place-items: center; }
+.parts { display: grid; gap: var(--space-64); padding: var(--space-64) 0 var(--section); border-top: 1px solid var(--divider); }
+.part { display: grid; grid-template-columns: 160px 1fr; gap: var(--space-32); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+.stack { display: grid; gap: var(--space-12); }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-24); }
+.item { padding: var(--space-20) 0; border-top: 1px solid var(--divider); }
+.item h4 { margin-bottom: var(--space-4); }
+.item .caption { margin-top: var(--space-12); }
+.swatch { width: var(--space-48); height: var(--space-48); border-radius: var(--radius-8); border: 1px solid var(--divider); }
+@media (max-width: 640px) { .first, .part, .cols { grid-template-columns: 1fr; } .first { padding-top: var(--space-40); gap: var(--space-32); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><span class="brand">产品名</span><a href="#">栏目一</a><a href="#">栏目二</a><a href="#">栏目三</a></nav>
+
+  <section class="first">
+    <div>
+      <h1 class="display">主页面的真实标题</h1>
+      <p class="lead">一句真实的说明，告诉来的人这是什么、跟他有什么关系。</p>
+      <div class="acts"><button class="btn">主操作</button><button class="btn secondary">次要操作</button></div>
+    </div>
+    <div class="visual"><span class="caption">主视觉：真图或真界面</span></div>
+  </section>
+
+  <section class="parts">
+    <div class="part">
+      <p class="small">标题和正文</p>
+      <div class="stack">
+        <h2>区块标题用这一档</h2>
+        <h3>小节标题用这一档</h3>
+        <h4>条目标题用这一档</h4>
+        <p>正文用这一档。中文和 English、数字 2026 之间自动留出间隙。</p>
+        <p class="small">次要说明用这一档，颜色浅一级。</p>
+        <p class="caption">日期、来源、单位用这一档</p>
+      </div>
+    </div>
+    <div class="part">
+      <p class="small">长文</p>
+      <div class="prose"><p>长文正文单独一档：字大一点，行距松一点，一行不超过三十八个字，读起来不累。这一段要换成产品里真实的一段话，长度要够，才能看出行宽和行距合不合适。</p><p>第二段紧跟着上一段，段和段之间留一行左右的空。</p></div>
+    </div>
+    <div class="part">
+      <p class="small">按钮</p>
+      <div class="row"><button class="btn">主按钮</button><button class="btn secondary">次按钮</button><button class="btn ghost">文字按钮</button><button class="btn" disabled>不可用</button><button class="btn" aria-busy="true">提交中</button></div>
+    </div>
+    <div class="part">
+      <p class="small">表单</p>
+      <div class="cols">
+        <div class="field"><label for="f1">字段名</label><input class="input" id="f1" placeholder="提示文字"></div>
+        <div class="field"><label for="f2">填错时</label><input class="input" id="f2" value="填错的内容" aria-invalid="true"><span class="error">说明哪里不对、怎么改</span></div>
+        <div class="field"><label for="f3">不可用</label><input class="input" id="f3" value="不能改的内容" disabled></div>
+      </div>
+    </div>
+    <div class="part">
+      <p class="small">一组内容</p>
+      <div class="cols">
+        <div class="item"><h4>真实条目一</h4><p class="small">一句真实的说明。</p><p class="caption num">2026 年 12 月 9 日</p></div>
+        <div class="item"><h4>真实条目二</h4><p class="small">一句真实的说明。</p><p class="caption num">2026 年 12 月 2 日</p></div>
+        <div class="item"><h4>真实条目三</h4><p class="small">一句真实的说明。</p><p class="caption num">2026 年 11 月 25 日</p></div>
+      </div>
+    </div>
+    <div class="part">
+      <p class="small">颜色</p>
+      <div class="row"><span class="swatch" style="background:var(--bg)"></span><span class="swatch" style="background:var(--fill)"></span><span class="swatch" style="background:var(--brand)"></span><span class="swatch" style="background:var(--brand-soft)"></span><span class="swatch" style="background:var(--text-1)"></span><span class="swatch" style="background:var(--text-2)"></span><span class="swatch" style="background:var(--text-3)"></span></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

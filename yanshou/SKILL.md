@@ -1,11 +1,13 @@
 ---
 name: yanshou
-description: 软件项目验收（接活流程里执行之后）。触发词——用户说"验收 / 处理验收问题 / 甲方提的问题 / 看看表里的新问题 / 写回表格"，或输入 /yanshou（Codex 下 $yanshou）。甲方在一张在线表格（默认飞书电子表格）里提问题和调整，AI 拉取、复述、分类、批量修复、独立复核、部署，再在表格里写三种结论之一：已处理 / 待您确认 / 未解决。逻辑全局，平台按项目配置 doc/yanshou.json。老项目已有自己的验收流程的，继续用原来的。
+description: 软件项目验收（接活流程里执行之后）。触发词——用户说"验收 / 处理验收问题 / 甲方提的问题 / 看看表里的新问题 / 写回表格"，或输入 /yanshou（Codex 下 $yanshou）。甲方在一张在线表格（默认飞书电子表格）里提问题和调整，AI 拉取、复述、分类、批量修复、独立复核、部署，再在表格里写三种结论之一：已处理 / 待您确认 / 未解决。逻辑全局，平台按项目配置 doc/yanshou.json。只用于 2026-11-24 之后的新项目；老项目（如 实战项目）用各自项目内的 skill。
 ---
 
 # 验收 yanshou（release 2026-11-24）
 
-读者是执行这个 skill 的模型（Claude、Codex 或其他）。照 `next` 返回的 `action` 找到第 4 节对应的一节，按顺序执行。
+> 免费版 v2026.12.14。写着「Pro 版」的部分要开通添达 Pro：https://ai.tianda.studio/me/
+
+读者是执行这个 skill 的模型（Claude、Codex 或其他）。照 `next` 返回的 `action` 找到第 4 节对应的一节，按顺序执行。设计说明：`freelance/doc/2026-11-24-验收改版-设计.md`。
 
 ## 1. 术语（全文只用这些词，意思固定）
 
@@ -19,7 +21,7 @@ description: 软件项目验收（接活流程里执行之后）。触发词—�
 | `class` | 条目的类：`bug` 功能缺陷、`ui` 体验/UI、`tweak` 需求调整、`clarify` 口径待定、`not_a_bug` 现状正确、`device` 只能真机 |
 | `stage` | 条目的状态，只能取：`new` `triaged` `fixing` `fixed` `verified` `deployed` `written_back` `confirmed` `clarify` `wont_do` `not_a_bug` `reopened` `risk_accepted` |
 | `复述卡` | JSON 文件 `{"text": 用自己的话复述问题, "shot_details": 截图里有、描述里没写的内容}` |
-| `独立复核` | 每条派一个全新上下文的复核者，默认怀疑，用 `templates/clean-qa-item.md`。Claude Code 里把 `tongchou/clean-qa.md` 复制到 `~/.claude/agents/` 当子 agent 用，其他环境用 tongchou 的 `dispatch.py review` |
+| `独立复核` | 每条派一个全新上下文的复核者，默认怀疑，用 `templates/clean-qa-item.md`（Claude Code 用 clean-qa agent，其他环境用 `dispatch.py review`） |
 | `结论` | 写进 `ai_write` 的三种之一：`已处理：` / `待您确认：` / `未解决：` |
 | `executor` | 写代码的一方，同 zhixing：Codex 在独立 worktree 里改 |
 
@@ -142,7 +144,7 @@ $Y report [--period acceptance|maintenance]
 | `platform` | 状态 | 说明 |
 |---|---|---|
 | `feishu_sheet` | 可用 | lark-cli，默认用用户本人身份（`identity: user`）；只支持电子表格，不支持多维表格 |
-| `kdocs` | 计划中 | 金山文档 |
+| `kdocs` | 计划中 | 从 实战项目 `kdocs_client.py` 提炼 |
 | `google_sheet` | 计划中 | 第一个谷歌项目时实现 |
 
 新增平台：在 `scripts/adapters/` 加一个模块，实现 `read_rows / write_cell / read_cell / create`（`read_cell` 必须和 `write_cell` 走不同接口），在 `adapters/__init__.py` 登记。
@@ -150,4 +152,4 @@ $Y report [--period acceptance|maintenance]
 ## 7. 测试和改进
 
 - 自测：`python3 ~/.claude/skills/yanshou/scripts/test_yanshou.py -q`（只用临时目录和 fake 适配器）。
-- 事件记录在 `qa/yanshou/events.jsonl`。项目结束统计：每类条数、重开率、首次写回到甲方确认的时长、漏网统计，结论写进项目复盘。
+- 事件记录在 `qa/yanshou/events.jsonl`。项目结束统计：每类条数、重开率、首次写回到甲方确认的时长、漏网统计，结论写进 `reference/` 和 `CHANGELOG.md`。

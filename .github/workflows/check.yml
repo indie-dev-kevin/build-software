@@ -19,24 +19,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 个人信息和密钥（当前文件）
-        run: python3 scripts/check-private.py
-      - name: 密钥（全部提交历史，gitleaks）
+      - name: Personal info and secrets (current files)
+        run: python3 .github/scripts/check-private.py
+      - name: Secrets (full history, gitleaks)
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.18.4/gitleaks_8.18.4_linux_x64.tar.gz | tar xz gitleaks
           ./gitleaks detect --source . --redact -v
-      - name: 装依赖
+      - name: Install dependencies
         run: python3 -m pip install pyyaml requests pytest openpyxl
-      - name: xuqiu 测试
+      - name: xuqiu tests
         run: python3 -m pytest -q -p no:cacheprovider xuqiu/tests
-      - name: zhixing 测试
+      - name: zhixing tests
         run: python3 -m pytest -q -p no:cacheprovider zhixing/versions/2026-09-22/scripts/test_workflow.py zhixing/versions/2026-09-22/scripts/test_parallel.py
-      - name: yanshou 测试
+      - name: yanshou tests
         run: python3 -m pytest -q -p no:cacheprovider yanshou/scripts/test_yanshou.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: sheji 脚本语法
+      - name: sheji script syntax
         run: |
           node --check sheji/scripts/shoot.mjs
           node --check sheji/scripts/chrome.mjs

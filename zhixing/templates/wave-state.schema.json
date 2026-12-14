@@ -4,7 +4,7 @@
   "title": "zhixing 调度器状态文件 state.json",
 
   "_doc": [
-    "接缝文件 · ②zhixing 调度器的唯一持久态。落盘位置 doc/waves/state.json（占位符，按项目实际路径）。",
+    "接缝文件 · ②zhixing 调度器的唯一持久态。落盘位置 doc/waves/state.json（占位符，实际路径见 reference/实战项目-example.md）。",
     "",
     "★ 核心：任何会话可续接靠的就是这个文件，不靠内存、不靠会话历史。",
     "  调度器是可重入 workflow + cron 唤醒的幂等短循环——不是常驻 daemon。每次唤醒：",
@@ -165,7 +165,8 @@
 
   "_example": [
     "──────────────────────────────────────────────────────────────",
-    "示例：一次跑到 W5 的 four-track 快照（占位符已按 stack-agnostic 填）。",
+    "示例：一次跑到 W5 的 four-track 快照（占位符已按 stack-agnostic 填；",
+    "实战项目实际的域名/端口/迁移段位见 reference/实战项目-example.md）。",
     "此刻状态：SYS 底座 4 波耗尽全 done；W5 正在跑 BRD/WMS/PLT 三轨各 1 卡（running），",
     "STR 轨还在等 WMS 前置未开工（current_ticket=null）；上一波 W4 全量门四级全绿；",
     "有一个 stale ticket（蓝图字段翻案后被反查失效，等重入）。",

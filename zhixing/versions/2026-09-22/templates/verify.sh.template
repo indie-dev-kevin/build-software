@@ -150,7 +150,7 @@ pass "API 返回行内容正确（有数据 + 字段齐 + 值对）"
 # 字段」骗绿——漏 create_dept 这类 INSERT 时才炸（Unknown column）。必须断 6 个
 # 公共字段全集都在。
 #
-# TODO-C: 换成本项目的公共字段集与表名。
+# TODO-C: 换成本项目的公共字段集与表名。RuoYi 系为例见 reference/。
 TABLE_C="<本 ticket 新建表名>"
 COMMON_COLS=(<公共字段 1> <公共字段 2> <公共字段 3> <公共字段 4> <公共字段 5> <公共字段 6>)
 for col in "${COMMON_COLS[@]}"; do

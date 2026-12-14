@@ -185,4 +185,4 @@ test "$(<统计设备锁持有数>)" -le 1 && echo OK-DEVICE-EXCLUSIVE || { echo
 
 ## 项目实例
 
-具体隔离配置（本地仓库路径 / compose project 命名 / schema 命名 / 端口段 / 迁移版本格式 / 移动端设备槽）按项目写。可执行脚手架见 `~/.claude/skills/zhixing/scripts/track_setup.sh`（stub，按栈实例化）。
+实战项目的具体隔离配置（本地仓库路径 / compose project 命名 / schema 命名 / 端口段 / 迁移版本格式 / 移动端设备槽）——见 `../reference/实战项目-example.md`。可执行脚手架见 `~/.claude/skills/zhixing/scripts/track_setup.sh`（stub，按栈实例化）。

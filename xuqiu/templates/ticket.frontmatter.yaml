@@ -7,7 +7,7 @@
 # 正文（§0 状态自检 / 实现描述 / §N 完工报告要求）写在这段 front-matter 之下；调度器不读正文。
 # ⚠️ ticket 正文文件**固定命名 prompt.md**（落 doc/tickets/<ticket>/prompt.md）——调度器/dag_lint 只认这个名，
 #    叫别的名 lint 全绿但静默不入波。
-# 占位符 <...> 按项目实际技术栈替换。
+# 占位符 <...> 按项目实际技术栈替换；实战项目实例见 reference/实战项目-example.md。
 #
 # ── 粒度约定（三层，别混）──────────────────────────────────────────────────
 #   需求点 REQ   甲方文档里的一条            → doc/requirements.yaml
@@ -86,3 +86,4 @@ accept:                         # 机器可验断言 2-3 条，shell 退出码 0
 #   python3 ~/.claude/skills/xuqiu/scripts/coverage_lint.py --write-back     # 路径自动探测，别手传
 #   python3 ~/.claude/skills/xuqiu/scripts/authority_lint.py check
 #   python3 ~/.claude/skills/zhixing/scripts/dag_lint.py
+# （这是 skill 实体路径，Claude Code 与其他 Agent 环境通用；见 xuqiu/SKILL.md §0.0）

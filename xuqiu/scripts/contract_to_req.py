@@ -4,7 +4,7 @@
     python3 contract_to_req.py --contract biz/contract/contract.json --map "会员月租=MEM,扫码点单=ORD" \
         [--out doc/requirements.yaml] [--project 名称] [--merge]
 
-签约后，合同附件《系统功能清单》就是有法律效力的范围（contract.json 的 features）。
+签约后，合同附件《系统功能清单》就是有法律效力的范围（hetong skill 的 contract.json → features）。
 需求拆解从它起步，coverage 检查才对得上合同：
   · features[] 每条 → 一条 REQ（source 指回合同，text 照抄合同里的"功能 + 说明"）
   · excluded[] 每条 → 一条 status=deferred 的 REQ（defer_to: 合同外），以后有人想做会被 coverage_lint 拦下

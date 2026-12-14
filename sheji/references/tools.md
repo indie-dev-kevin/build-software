@@ -1,17 +1,27 @@
-# 截图和机检
+# 截图、拼图、录动画
 
-常用三条命令见 `SKILL.md` 的「截图、遮字和并排」。完整参数用 `node ~/.claude/skills/sheji/scripts/shoot.mjs --help`。
+先设 `s="$HOME/.claude/skills/sheji/scripts"`。要 Node 22+ 和本机的 Chrome 或 Edge。
 
-## 取图和并排
+```bash
+# 做工检查：数字号、间距、字重、居中，加上对比度、停在透明、中英混杂这类显示问题。类型：showcase reading consumer tool admin；样张加 --board
+node "$s/check.mjs" doc/design/pages/index.html --type showcase
+node "$s/check.mjs" doc/design/pages/index.html --type showcase --size 390x844
+# 一屏一屏截，出总图 stitch.png（默认 1728x950；手机写 390x844）
+sh "$s/screens.sh" doc/design/directions/a.html doc/design/directions/shots/a
+# 截参考站
+node "$s/shoot.mjs" https://example.com --size 1440x900 --out doc/design/refs/example
+# 几张图并排（两版对比、一家人检查、改前改后）
+node "$s/shoot.mjs" --stitch 首页.png --label 首页 --stitch 文章.png --label 文章页 --columns 2 --out doc/design/pages/shots/family
+# 录动画的帧序列
+node "$s/shoot.mjs" doc/design/pages/index.html --size 1440x900 --frames 8 --entry --out doc/design/pages/shots/motion
+# 走几步再截（保存后、报错后）
+node "$s/shoot.mjs" doc/design/pages/edit.html --size 1440x900 --steps "保存: click .save; wait 300" --out doc/design/pages/shots/save
+```
 
-- 对比方向用同一设备视口、同一状态。用 `--size 宽x高`。`desktop` 是 1440×900，`mobile` 是 390×844，393 宽要给具体尺寸。
-- 单个页面默认出 `page.png`，加 `--mask` 还会出 `page-masked.png`。批量传入 `a.html`、`b.html`、`c.html` 并加 `--mask`，会出 `a.png` 等原图、各自的 `-masked.png`，以及原图并排 `sheet.png`。
-- 不同候选的遮字图用 `--stitch` 拼成 `stitch.png`。每张用同一比例，标方向名。机检和放大看字用各自的原图。
-- 要看保存、退回或错误后的画面，用 `--steps "状态名: click .selector"` 走实际入口。页面本来就读查询参数时，可用 `--states`。本地页面的共享静态资源在上层目录时，用 `--root` 指定项目根。
-- 需要指定本机浏览器时设 `CHROME_PATH`。普通截图和拼图只用 Node 和浏览器。录屏编码另需 FFmpeg。
-
-## 看检查结果
-
-- `report.json` 是数组。看每个条目的 `issues`（如控制台错误、溢出、图片加载失败）和 `lint`（如小字、低对比、行高、边框嵌套）。先确认每张图都出齐，再处理提示。
-- 自己打开原图。在目标视口看真字段、报错和按钮是否可读。正文、主色按钮白字继续按 4.5:1 核验。
-- 打开遮字并排图。先确认文字确实遮掉、主体和操作位置仍看得见，再比骨架。重点有疑问时看单张大图。
+- `report.json` 里的 `issues` 是报错、横向溢出、图片没加载，`lint` 是小字、低对比之类的提示（做工检查已经带上了，单独截图时才需要自己看）。先确认图都截齐了，再处理。
+- `shoot.mjs`、`chrome.mjs` 原样取自 oil-ui（MIT），更新时从上游整份换，不在里面改；`check.mjs` 调它取显示检查的结果。
+- 逐屏截图里提示「内容停在透明状态」，多半是滚动动画，打开图看一眼是不是真没出来。
+- 页面用到上层目录的素材时加 `--root <项目根>`。
+- 参考截图只给设计用，不进 git：项目 `.gitignore` 加 `doc/design/refs/**/*.png`。
+- 做工检查只看渲染出来的结果，线上网址也能查。字号是流动值（随屏宽变）时会算出小数，算作不同的字号：标题尽量用固定的几档，只在断点处换。
+- 全部参数：`node "$s/shoot.mjs" --help`。

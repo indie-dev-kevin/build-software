@@ -22,11 +22,6 @@
     "tools": [],
     "integration": []
   },
-  "parallel": {
-    "max_impl": 3,
-    "executor": "codex",
-    "worktree_root": ".zhixing/wt"
-  },
   "tests": {
     "accept_root": "qa/accept",
     "regression_root": "qa/regression"

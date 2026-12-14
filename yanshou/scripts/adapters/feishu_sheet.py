@@ -1,4 +1,4 @@
-"""飞书电子表格适配器（lark-cli）。命令形状是在真实项目里实测过的写法：
+"""飞书电子表格适配器（lark-cli）。命令形状沿用 实战项目 feishu_client.py 实测过的写法：
 
   读值   lark-cli sheets +csv-get --spreadsheet-token T --sheet-name S --range A2:I201 --include-row-prefix=false
   取图   lark-cli sheets +workbook-export --spreadsheet-token T --output-path x.xlsx  → xlsx_images 抽 xl/media

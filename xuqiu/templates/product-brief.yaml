@@ -1,6 +1,6 @@
 # product-brief.yaml —— 独立开发线进 ①xuqiu 的**唯一合法入口**（接缝文件）
 #
-# 谁产出：产品调研阶段（深度调研收尾时，把散文报告蒸馏成这份结构化附件，
+# 谁产出：indie-dev 的 idea-research（深度调研收尾时，把 7 节散文报告蒸馏成这份结构化附件，
 #         落 docs/research/<slug>/product-brief.yaml）。
 # 谁消费：xuqiu（mode=solo 时替代 _input/ 甲方文档；AI 不许拿散文报告自由发挥当需求源）。
 # 铁则：用户把产品候选标「要做」≠ 这份文件存在——**没有它 /xuqiu 拒绝启动**
@@ -12,7 +12,7 @@ website_slug: tax-guide           # ★ 必填。官网 /products/<website_slug>
                                   #   「要做」当天先在官网 admin 录 product 记录（wip）再回填这里。
                                   #   缺这个字段 = 落地页三件事没做完 = 不许起 /xuqiu（规则 0.5 同级）。
 
-mode: solo                        # 固定 solo（client 项目不走本文件，走售前方案确认稿 + _input/）
+mode: solo                        # 固定 solo（client 项目不走本文件，走 /fangan 确认稿 + _input/）
 scale: S                          # S / M / L。由 min_scope 估算，按 xuqiu SKILL §2 选档。
 
 core_action: "小企业主按引导逐步走完当期报税申报，每步给材料清单与常见填错点"

@@ -10,6 +10,7 @@
 # ── 唯一真相源 ──────────────────────────────────────────────────────────
 #   ①xuqiu 的 ticket 接缝模板：
 #     ~/.claude/skills/xuqiu/templates/ticket.frontmatter.yaml
+#   （这两个是 skill 实体路径，Claude Code 与其他 Agent 环境通用；见 zhixing/SKILL.md §0.0）
 #   字段的机器校验：~/.claude/skills/zhixing/scripts/dag_lint.py 的 C1 / C7（必填集 = REQUIRED_FIELDS）
 #   断言强制形态：~/.claude/skills/xuqiu/templates/accept-assertion-forms.md
 #
@@ -19,6 +20,7 @@
 #   2. 调度器**只读 front-matter，不读正文**。必填字段 = dag_lint 的 REQUIRED_FIELDS：
 #        track / phase / req_refs / depends_on / touches / blueprint_refs / accept
 #   3. 要看填满的真实样例：
-#        · 直接读任一交付项目的 <ws>/tickets/<某 id>/prompt.md
+#        · ~/.claude/skills/xuqiu/reference/实战项目-example.md
+#        · 或直接读任一交付项目的 <ws>/tickets/<某 id>/prompt.md
 #
 # 要改字段定义 → 去 ①xuqiu 改 `templates/ticket.frontmatter.yaml`，不要在这里改。

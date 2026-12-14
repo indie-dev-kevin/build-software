@@ -13,7 +13,7 @@ PLATFORMS = {
     "fake": "fake",
 }
 PLANNED = {
-    "kdocs": "金山文档适配器还没做",
+    "kdocs": "金山文档适配器还没做：从 实战项目 doc/test/_autopilot/lib/kdocs_client.py 提炼",
     "google_sheet": "谷歌表格适配器还没做：等第一个谷歌项目时实现",
 }
 
