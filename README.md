@@ -2,6 +2,8 @@
 
 > **这一版停在 2026-12，不再更新，留着给大家看思路。** 我一直在用、持续更新的版本在添达 Pro 会员的私有仓库里，开通入口在 [添达 AI ·「我的」](https://ai.tianda.studio/me/)。
 
+> **In English:** a December 2026 snapshot of the Claude Code skills I use to ship software with AI agents: orchestration (`tongchou`), design (`sheji`), spec (`xuqiu`), build (`zhixing`) and client acceptance (`yanshou`). This public version is frozen and the docs are in Chinese. More about me: [tianda.studio](https://tianda.studio/).
+
 2026-12 时我日常在用的 AI 工作流 Skill。每个目录是一个 Skill，可以直接装进 Claude Code。
 
 配套的用法说明写在 [添达 AI](https://ai.tianda.studio)。
