@@ -1,6 +1,8 @@
 # Skills
 
-我日常在用、并且一直在改的 AI 工作流 Skill。每个目录是一个 Skill，可以直接装进 Claude Code。
+> **这一版停在 2026-12，不再更新，留着给大家看思路。** 我一直在用、持续更新的版本在添达 Pro 会员的私有仓库里，开通入口在 [添达 AI ·「我的」](https://ai.tianda.studio/me/)。
+
+2026-12 时我日常在用的 AI 工作流 Skill。每个目录是一个 Skill，可以直接装进 Claude Code。
 
 配套的用法说明写在 [添达 AI](https://ai.tianda.studio)。
 
@@ -33,7 +35,7 @@ for s in tongchou sheji xuqiu zhixing yanshou; do ln -s "$PWD/skills/$s" ~/.clau
 
 ## 改动
 
-每个 Skill 会随着实际使用不断调整。`main` 上的就是我当前在用的版本，改了什么看提交记录。
+这个公开仓库已冻结，之后的调整只进 Pro 版。
 
 ## 公开版怎么来的
 
