@@ -1,4 +1,6 @@
-# Software development skills for Claude Code
+# Build software with AI
+
+Companion repo for the guide **[用 AI 从零开发一个可长期维护的软件项目](https://ai.tianda.studio/guides/build-software/)** (Building maintainable software with AI, from scratch) at ai.tianda.studio. The guide explains each step; this repo holds the Claude Code skills it uses.
 
 > **This is the free edition.** It is generated automatically from the Pro edition on every release, so it stays current. Parts marked 「Pro 版」 in each `SKILL.md` need [Tianda Pro](https://ai.tianda.studio/me/).
 
@@ -15,7 +17,7 @@ The skills' instructions (`SKILL.md`) and templates are in Chinese. Claude reads
 
 Use any of them on its own, or chain them: **spec → design → build → acceptance**.
 
-Coding, research and visual checks are dispatched to other models through [`tongchou`](https://github.com/indie-dev-kevin/tongchou), the orchestrator skill, which now lives in its own repo. `zhixing` dispatches its coding tasks through it; the other skills work without it.
+Coding is dispatched to other models through [`tongchou`](https://github.com/indie-dev-kevin/ai-practice/tree/main/tongchou), the orchestrator skill. It belongs to the general guide [AI 最佳使用实践](https://ai.tianda.studio/guides/ai-practice/), so it lives in the companion repo [indie-dev-kevin/ai-practice](https://github.com/indie-dev-kevin/ai-practice). `zhixing` dispatches its coding tasks through it; the other skills work without it.
 
 ## Free and Pro
 
@@ -33,10 +35,11 @@ Pro is downloaded from your account page at [ai.tianda.studio/me](https://ai.tia
 ## Install
 
 ```bash
-git clone https://github.com/indie-dev-kevin/skills.git
-git clone https://github.com/indie-dev-kevin/tongchou.git ~/.claude/skills/tongchou   # zhixing dispatches coding through it
+git clone https://github.com/indie-dev-kevin/build-software.git
+git clone https://github.com/indie-dev-kevin/ai-practice.git   # tongchou: zhixing dispatches coding through it
 mkdir -p ~/.claude/skills
-for s in sheji xuqiu zhixing yanshou; do ln -s "$PWD/skills/$s" ~/.claude/skills/$s; done
+for s in sheji xuqiu zhixing yanshou; do ln -s "$PWD/build-software/$s" ~/.claude/skills/$s; done
+ln -s "$PWD/ai-practice/tongchou" ~/.claude/skills/tongchou
 ```
 
 Symlinks let `git pull` bring in updates; a new free release lands here every time Pro is updated. To install only some skills, drop names from the loop. `zhixing` calls `xuqiu`'s check scripts from the sibling folder, so install those two together. Start with each skill's `SKILL.md`.

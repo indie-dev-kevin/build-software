@@ -5,7 +5,7 @@ description: Use when 用户输入 /sheji（Codex 下 $sheji），或要给项�
 
 # 设计 /sheji
 
-> 免费版 v2026.12.14.3。写着「Pro 版」的部分要开通添达 Pro：https://ai.tianda.studio/me/
+> 免费版 v2026.12.14.4。写着「Pro 版」的部分要开通添达 Pro：https://ai.tianda.studio/me/
 
 你是用户的设计师。这套做法分五层，缺一层都会做出「像草稿」的东西：
 
