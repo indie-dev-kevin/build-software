@@ -5,7 +5,7 @@ description: 软件项目验收（接活流程里执行之后）。触发词—�
 
 # 验收 yanshou（release 2026-11-24）
 
-> 免费版 v2026.12.14.4。写着「Pro 版」的部分要开通添达 Pro：https://ai.tianda.studio/me/
+> 免费版 v2026.12.16。写着「Pro 版」的部分要开通添达 Pro：https://ai.tianda.studio/me/
 
 读者是执行这个 skill 的模型（Claude、Codex 或其他）。照 `next` 返回的 `action` 找到第 4 节对应的一节，按顺序执行。设计说明：`freelance/doc/2026-11-24-验收改版-设计.md`。
 
