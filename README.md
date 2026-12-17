@@ -6,7 +6,7 @@
 
 The four Claude Code skills I use to take a software project from the first client conversation to signed-off delivery: **spec → design → build → acceptance**. They are shared for you to read and learn from, not as a package to install as-is. Take the parts that fit your own workflow.
 
-**[Read the guide →](https://ai.tianda.studio/guides/build-software/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=hero-cta-guide)** · **[The four skills](#the-four-skills)** · **[Example prompts](#what-it-looks-like-in-use)** · **[How to use this repo](#how-to-use-this-repo)** · **[Free and Pro](#free-and-pro)**
+**[Read the guide →](https://ai.tianda.studio/guides/build-software/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=hero-cta-guide)** · **[The four skills](#the-four-skills)** · **[Example prompts](#what-it-looks-like-in-use)** · **[How to use this repo](#how-to-use-this-repo)** · **[Free and Pro](#free-and-pro)** · **[Changelog](CHANGELOG.md)**
 
 <p align="center">
   <a href="https://ai.tianda.studio/guides/build-software/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=hero-image"><img src="./assets/readme/hero.en.webp" width="100%" alt="The four skills in order (xuqiu: spec, sheji: design, zhixing: build, yanshou: acceptance) next to three live sites made with them: job.tianda.studio, ai.tianda.studio and tianda.studio, each in a different visual style."></a>
@@ -87,7 +87,7 @@ This repo is the free edition. Each free skill does one complete kind of job on 
 
 ## How this repo is made
 
-This repo is generated, not edited by hand. On every release, a script in the private Pro repo builds the free edition from Pro: it leaves out Pro-only files, cuts or rewrites the Pro-only sections listed in a rules file, and fails the release if a free file still points to a Pro-only one or if anything looks like personal info or a secret. Each release is tagged with its version. Issues and pull requests are welcome here; fixes are made upstream and arrive with the next release.
+This repo is generated, not edited by hand. On every release, a script in the private Pro repo builds the free edition from Pro: it leaves out Pro-only files, cuts or rewrites the Pro-only sections listed in a rules file, and fails the release if a free file still points to a Pro-only one or if anything looks like personal info or a secret. Each release is tagged with its version, listed in [CHANGELOG.md](CHANGELOG.md) skill by skill, and published as a [GitHub Release](https://github.com/indie-dev-kevin/build-software/releases); watch the repo for releases to get notified. Each skill folder has its own README with its recent changes. Issues and pull requests are welcome here; fixes are made upstream and arrive with the next release.
 
 ## Related
 

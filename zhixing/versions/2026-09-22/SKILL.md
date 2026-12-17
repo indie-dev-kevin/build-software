@@ -127,4 +127,3 @@ Z="$HOME/.claude/skills/zhixing/versions/2026-09-22/scripts"
 
 - 自测：`"$PY" "$Z/test_workflow.py" -q && "$PY" "$Z/test_parallel.py" -q`（只用临时目录）。
 - 时间记录在 `<ws>/waves/events.jsonl`。项目结束后统计墙钟、关键路径、首轮 QA 通过率、返工轮数，结论写进 `reference/` 和 `CHANGELOG.md`。
-- 设计说明：`freelance/doc/2026-11-24-执行改版-设计.md`。

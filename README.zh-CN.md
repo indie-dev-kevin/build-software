@@ -6,7 +6,7 @@
 
 我从第一次和甲方沟通到验收交付，一直在用的四个 Claude Code Skill：**需求拆解 → 设计 → 执行 → 验收**。放在这里给你参考和学习，不是装上就能直接用的工具包。挑适合你自己工作方式的部分拿走。
 
-**[看指南 →](https://ai.tianda.studio/guides/build-software/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=hero-cta-guide-zh)** · **[四个 Skill](#四个-skill)** · **[用起来是什么样](#用起来是什么样)** · **[怎么用这个仓库](#怎么用这个仓库)** · **[免费版和 Pro](#免费版和-pro)**
+**[看指南 →](https://ai.tianda.studio/guides/build-software/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=hero-cta-guide-zh)** · **[四个 Skill](#四个-skill)** · **[用起来是什么样](#用起来是什么样)** · **[怎么用这个仓库](#怎么用这个仓库)** · **[免费版和 Pro](#免费版和-pro)** · **[更新记录](CHANGELOG.zh-CN.md)**
 
 <p align="center">
   <a href="https://ai.tianda.studio/guides/build-software/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=hero-image-zh"><img src="./assets/readme/hero.zh.webp" width="100%" alt="四个 Skill 的顺序（xuqiu 需求拆解、sheji 设计、zhixing 执行、yanshou 验收），旁边是用这套流程做的三个线上网站：job.tianda.studio、ai.tianda.studio、tianda.studio，风格各不相同。"></a>
@@ -84,7 +84,7 @@
 
 ## 这个仓库是怎么来的
 
-这个仓库是生成的，不手工修改。每次发版时，私有 Pro 仓库里的脚本从 Pro 版生成免费版：去掉 Pro 专属的文件，按规则文件裁掉或改写 Pro 专属的段落；如果免费版里还有指向 Pro 专属文件的地方，或出现像个人信息、密钥的内容，发版直接失败。每次发版都打上版本标签。欢迎在这里提 Issue 和 PR，修改在上游做，随下一次发版同步过来。
+这个仓库是生成的，不手工修改。每次发版时，私有 Pro 仓库里的脚本从 Pro 版生成免费版：去掉 Pro 专属的文件，按规则文件裁掉或改写 Pro 专属的段落；如果免费版里还有指向 Pro 专属文件的地方，或出现像个人信息、密钥的内容，发版直接失败。每次发版都打上版本标签，按 Skill 写进 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)，并发布成 [GitHub Release](https://github.com/indie-dev-kevin/build-software/releases)；在仓库右上角 Watch 里勾上 Releases 就能收到通知。每个 Skill 文件夹里有自己的说明和最近更新。欢迎在这里提 Issue 和 PR，修改在上游做，随下一次发版同步过来。
 
 ## 相关
 
