@@ -1,0 +1,33 @@
+name: release
+
+# Every version tag pushed from upstream gets a GitHub Release, with the notes taken
+# from this version's section of CHANGELOG.md and CHANGELOG.zh-CN.md.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Notes from the changelog
+        run: |
+          section() { awk -v head="## $GITHUB_REF_NAME " 'index($0, head) == 1 {on = 1; next} on && /^## / {exit} on {print}' "$1"; }
+          en=$(section CHANGELOG.md); zh=$(section CHANGELOG.zh-CN.md)
+          [ -n "$en" ] || { echo "CHANGELOG.md has no section for $GITHUB_REF_NAME" >&2; exit 1; }
+          printf '%s\n\n<details><summary>简体中文</summary>\n\n%s\n\n</details>\n' "$en" "$zh" > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md"
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
