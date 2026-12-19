@@ -45,6 +45,10 @@ The free edition does the one breakdown for small projects (S tier). Pro adds th
 
 ## Recent changes
 
+**v2026.12.19.2** · 2026-12-19
+
+- Corrected references to historical materials and examples that are not included in the distribution.
+
 **v2026.12.17** · 2026-12-17
 
 - Instructions tidied up. No change in behaviour.

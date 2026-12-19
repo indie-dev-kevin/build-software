@@ -2,7 +2,7 @@
 
 # 用 AI 从零开发可长期维护的软件
 
-[![Stars](https://img.shields.io/github/stars/indie-dev-kevin/build-software?style=flat-square&color=FF6B5B&labelColor=0D1030)](https://github.com/indie-dev-kevin/build-software/stargazers) [![Version](https://img.shields.io/github/v/tag/indie-dev-kevin/build-software?sort=date&style=flat-square&label=version&color=A5B4FC&labelColor=0D1030)](https://github.com/indie-dev-kevin/build-software/tags) [![License: MIT](https://img.shields.io/badge/license-MIT-8B8496?style=flat-square&labelColor=0D1030)](LICENSE) [![指南](https://img.shields.io/badge/%E6%8C%87%E5%8D%97-ai.tianda.studio-5EEAD4?style=flat-square&labelColor=0D1030)](https://ai.tianda.studio/guides/build-software/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=badge-guide-zh)
+[![Stars](https://img.shields.io/github/stars/indie-dev-kevin/build-software?style=flat-square&color=FF6B5B&labelColor=0D1030)](https://github.com/indie-dev-kevin/build-software) [![Version](https://img.shields.io/github/v/tag/indie-dev-kevin/build-software?sort=date&style=flat-square&label=version&color=A5B4FC&labelColor=0D1030)](https://github.com/indie-dev-kevin/build-software/tags) [![License: MIT](https://img.shields.io/badge/license-MIT-8B8496?style=flat-square&labelColor=0D1030)](LICENSE) [![指南](https://img.shields.io/badge/%E6%8C%87%E5%8D%97-ai.tianda.studio-5EEAD4?style=flat-square&labelColor=0D1030)](https://ai.tianda.studio/guides/build-software/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=badge-guide-zh)
 
 我从第一次和甲方沟通到验收交付，一直在用的四个 Claude Code Skill：**需求拆解 → 设计 → 执行 → 验收**。放在这里给你参考和学习，不是装上就能直接用的工具包。挑适合你自己工作方式的部分拿走。
 

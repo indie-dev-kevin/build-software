@@ -302,7 +302,7 @@ python3 ~/.claude/skills/zhixing/scripts/task_state.py report
 ## 什么时候不用任务档
 
 任务档是**串行**的，适合绝大多数中小项目（也是 `/zhixing` 的默认）。只有同时满足下面
-三条才考虑多轨并行档（见 `track-isolation.md` + `../reference/`）：
+三条才考虑多轨并行档（见 [隔离手册](track-isolation.md)）：
 
 1. ticket 数 > 60 **且** 交付期真的压不下来
 2. 域之间跨域依赖边稀疏（< 15 条）

@@ -39,6 +39,10 @@ The free edition is the same as Pro: the skill can't be split without losing the
 
 ## Recent changes
 
+**v2026.12.19.2** · 2026-12-19
+
+- Corrected the path to the rework task brief.
+
 **v2026.12.17** · 2026-12-17
 
 - Instructions tidied up. No change in behaviour.

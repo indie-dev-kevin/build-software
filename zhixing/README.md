@@ -39,6 +39,10 @@ The free edition runs tickets one at a time. Pro adds parallel mode: several tic
 
 ## Recent changes
 
+**v2026.12.19.2** · 2026-12-19
+
+- Restored the legacy execution handbook, its V1 entry point and the isolation template references.
+
 **v2026.12.17** · 2026-12-17
 
 - Instructions tidied up. No change in behaviour.

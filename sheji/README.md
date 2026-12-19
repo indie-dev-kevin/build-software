@@ -49,6 +49,10 @@ The free edition designs a new product from scratch, end to end. Pro adds redesi
 
 ## Recent changes
 
+**v2026.12.19.2** · 2026-12-19
+
+- The style board now loads the included CSS and previews correctly when opened directly.
+
 **v2026.12.19** · 2026-12-19
 
 - New products now start with interactive layout prototypes, followed by a separate high-fidelity style choice and approval of the complete main page.

@@ -52,20 +52,6 @@ async function setLanguage(send, sessionId, lang) {
   await send("Emulation.setLocaleOverride", { locale: lang }, sessionId);
 }
 
-async function supplyBoardTokens(socket, send, sessionId, css) {
-  socket.addEventListener("message", ({ data }) => {
-    const msg = JSON.parse(data);
-    if (msg.sessionId !== sessionId || msg.method !== "Fetch.requestPaused") return;
-    void send("Fetch.fulfillRequest", {
-      requestId: msg.params.requestId,
-      responseCode: 200,
-      responseHeaders: [{ name: "Content-Type", value: "text/css; charset=utf-8" }],
-      body: css,
-    }, sessionId).catch((error) => console.error(`样张样式：${error.message}`));
-  });
-  await send("Fetch.enable", { patterns: [{ urlPattern: "*/tokens-a.css", resourceType: "Stylesheet" }] }, sessionId);
-}
-
 async function resolveLocalIndexes(socket, send, sessionId, origin) {
   socket.addEventListener("message", ({ data }) => {
     const msg = JSON.parse(data);
@@ -103,7 +89,6 @@ export function attachShootBrowserOptions(lang, beforeCapture, options) {
           if (!localized.has(sessionId)) {
             const setup = async () => {
               await setLanguage(request, sessionId, lang);
-              if (options?.boardTokens) await supplyBoardTokens(this, request, sessionId, options.boardTokens);
               if (options?.localIndexes && /^http:\/\/127\.0\.0\.1:\d+\//.test(params.url)) {
                 await resolveLocalIndexes(this, request, sessionId, new URL(params.url).origin);
               }
@@ -313,10 +298,6 @@ async function main() {
   }
   const url = address.href;
   const [width, height] = opt.size.split("x").map(Number);
-  const boardDir = resolve(dirname(fileURLToPath(import.meta.url)), "../templates");
-  // 随 skill 发放的样张套用默认变量；项目内另存的样张仍须提供自己的样式。
-  const boardTokens = opt.board && file && resolve(target) === join(boardDir, "board.html") && !existsSync(join(boardDir, "tokens-a.css"))
-    ? readFileSync(join(boardDir, "tokens.css")).toString("base64") : undefined;
 
   const chrome = createChrome({ prefix: "sheji-check-", label: "check" });
   let ws, m, page, brokenStyles, lintUrl = url;
@@ -335,7 +316,6 @@ async function main() {
     await setLanguage(send, sessionId, lang);
     await send("Page.enable", {}, sessionId);
     await send("Network.enable", {}, sessionId);
-    if (boardTokens) await supplyBoardTokens(ws, send, sessionId, boardTokens);
     const requests = new Map(), failures = [];
     ws.addEventListener("message", ({ data }) => {
       const msg = JSON.parse(data);
@@ -444,7 +424,7 @@ async function main() {
   let lint = null;
   const shotDir = mkdtempSync(join(tmpdir(), "sheji-check-lint-"));
   try {
-    spawnSync(process.execPath, [...shootNodeArgs(lang, null, { boardTokens }), join(dirname(fileURLToPath(import.meta.url)), "shoot.mjs"), lintUrl, "--size", opt.size, "--out", shotDir], { stdio: "ignore", timeout: 180000 });
+    spawnSync(process.execPath, [...shootNodeArgs(lang, null), join(dirname(fileURLToPath(import.meta.url)), "shoot.mjs"), lintUrl, "--size", opt.size, "--out", shotDir], { stdio: "ignore", timeout: 180000 });
     lint = JSON.parse(readFileSync(join(shotDir, "report.json"), "utf8")).flatMap((r) => r.lint || []);
   } catch { lint = null; } finally { rmSync(shotDir, { recursive: true, force: true }); }
   const LINT_HARD = {
@@ -497,7 +477,6 @@ async function main() {
   else {
     console.log(heading);
     console.log(pageLine);
-    if (boardTokens) console.log("随附样张使用默认 tokens.css");
     for (const r of out) console.log(`${r.ok ? "✔" : !r.hard ? "◇" : skip.has(r.key) ? "–" : "✘"} ${r.key}：${r.text}${!r.ok && r.hard && skip.has(r.key) ? "（已跳过）" : ""}`);
     console.log(failed.length ? `\n不通过，${failed.length} 项要改：${failed.map((r) => r.key).join("、")}。确实是这个产品的选择，在 DESIGN.md「例外」写明理由后加 --skip 项名。` : "\n通过。◇ 是提示，自己判断。这只说明做工没有硬伤，好不好看还要看图。");
   }

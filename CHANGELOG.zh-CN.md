@@ -4,6 +4,26 @@
 
 每个版本改了什么，新的在上面。标 **Pro** 的只在 Pro 版里有（[添达 Pro](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=changelog-pro-zh)），其余这个仓库里都有。
 
+## v2026.12.19.2 · 2026-12-19
+
+修复公开说明的失效链接，发版增加免费版和 Pro 版包内链接、锚点与 HTML 资源检查。
+
+**`sheji` · 设计**
+
+- 样张模板直接加载随附的 CSS，打开就可以预览默认样式。
+
+**`xuqiu` · 需求拆解**
+
+- 修复说明和模板中指向未随发行包提供的历史材料及案例的引用。
+
+**`zhixing` · 代码执行**
+
+- 补齐旧版执行手册，修复旧项目从 V1 入口跳转及隔离模板的引用。
+
+**`yanshou` · 验收测试**
+
+- 修正返工任务书引用的文件位置。
+
 ## v2026.12.19 · 2026-12-19
 
 **`sheji` · 设计**

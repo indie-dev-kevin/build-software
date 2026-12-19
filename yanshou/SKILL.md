@@ -5,7 +5,7 @@ description: 软件项目验收（接活流程里执行之后）。触发词—�
 
 # 验收 yanshou（release 2026-11-24）
 
-> 免费版 v2026.12.19。写着「Pro 版」的部分要开通添达 Pro：https://ai.tianda.studio/me/
+> 免费版 v2026.12.19.2。写着「Pro 版」的部分要开通添达 Pro：https://ai.tianda.studio/me/
 
 读者是执行这个 skill 的模型（Claude、Codex 或其他）。照 `next` 返回的 `action` 找到第 4 节对应的一节，按顺序执行。
 
@@ -90,7 +90,7 @@ $Y report [--period acceptance|maintenance]
 ### `fix`（`by_class`：按类列出待修条目）
 - **`bug`**：
   1. 在 `<regression_root>/` 写一条能复现问题的回归测试，在当前测试环境跑，确认是红的。
-  2. 按 zhixing 的 `templates/codex-impl-task.md` 写任务书（验收测试和回归测试列为只读），派 executor 在 `fix/yanshou-<key>` worktree 里修。`touches` 不冲突的条目同时派，上限 3。
+  2. 按同级 zhixing Skill 的 `versions/2026-09-22/templates/codex-impl-task.md` 写任务书（验收测试和回归测试列为只读），派 executor 在 `fix/yanshou-<key>` worktree 里修。`touches` 不冲突的条目同时派，上限 3。
   3. 一次一条：rebase → 确认没改测试文件 → `merge --no-ff` → 构建 → 回归测试和相关验收测试全绿。
   4. `ledger set --key K --stage fixing`（派出时）→ `--stage fixed --evidence <合并与测试输出>` → `--stage verified --evidence <测试输出> --regression <回归测试>`。
 - **`ui`**：同 `bug` 的 2–3 步，不要求回归测试。截修复后的图，与甲方截图放一起作为 `--evidence`。
@@ -152,4 +152,4 @@ $Y report [--period acceptance|maintenance]
 ## 7. 测试和改进
 
 - 自测：`python3 ~/.claude/skills/yanshou/scripts/test_yanshou.py -q`（只用临时目录和 fake 适配器）。
-- 事件记录在 `qa/yanshou/events.jsonl`。项目结束统计：每类条数、重开率、首次写回到甲方确认的时长、漏网统计，结论写进 `reference/` 和 `CHANGELOG.md`。
+- 事件记录在 `qa/yanshou/events.jsonl`。项目结束统计：每类条数、重开率、首次写回到甲方确认的时长、漏网统计，结论写进项目的复盘记录。

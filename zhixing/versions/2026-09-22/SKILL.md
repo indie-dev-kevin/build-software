@@ -5,7 +5,7 @@ description: 按 xuqiu 的需求、ticket 和任务计划执行软件开发：�
 
 # 执行 zhixing（release 2026-09-22，2026-11-24 加入并行模式）
 
-读者是执行这个 skill 的模型（Claude、Codex 或其他）。照返回的 `action` 找到下面对应的一节，按顺序执行。原因和历史在 `reference/`，执行时不用读。
+读者是执行这个 skill 的模型（Claude、Codex 或其他）。照返回的 `action` 找到下面对应的一节，按顺序执行。
 
 ## 1. 术语（全文只用这些词，意思固定）
 
@@ -126,4 +126,4 @@ Z="$HOME/.claude/skills/zhixing/versions/2026-09-22/scripts"
 ## 6. 测试和改进
 
 - 自测：`"$PY" "$Z/test_workflow.py" -q && "$PY" "$Z/test_parallel.py" -q`（只用临时目录）。
-- 时间记录在 `<ws>/waves/events.jsonl`。项目结束后统计墙钟、关键路径、首轮 QA 通过率、返工轮数，结论写进 `reference/` 和 `CHANGELOG.md`。
+- 时间记录在 `<ws>/waves/events.jsonl`。项目结束后统计墙钟、关键路径、首轮 QA 通过率、返工轮数，结论写进项目的复盘记录。

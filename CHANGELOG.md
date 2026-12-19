@@ -4,6 +4,26 @@
 
 What changed in each release, newest first. Items marked **Pro** are only in the Pro edition ([Tianda Pro](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=changelog-pro)); everything else is in this repo too.
 
+## v2026.12.19.2 · 2026-12-19
+
+Fixed broken links in the public documentation and added checks for packaged links, anchors and HTML assets in both editions.
+
+**`sheji` · design**
+
+- The style board now loads the included CSS and previews correctly when opened directly.
+
+**`xuqiu` · spec**
+
+- Corrected references to historical materials and examples that are not included in the distribution.
+
+**`zhixing` · build**
+
+- Restored the legacy execution handbook, its V1 entry point and the isolation template references.
+
+**`yanshou` · acceptance**
+
+- Corrected the path to the rework task brief.
+
 ## v2026.12.19 · 2026-12-19
 
 **`sheji` · design**
