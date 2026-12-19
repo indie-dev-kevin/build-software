@@ -4,6 +4,16 @@
 
 What changed in each release, newest first. Items marked **Pro** are only in the Pro edition ([Tianda Pro](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=changelog-pro)); everything else is in this repo too.
 
+## v2026.12.19 · 2026-12-19
+
+**`sheji` · design**
+
+- New products now start with interactive layout prototypes, followed by a separate high-fidelity style choice and approval of the complete main page.
+- Style design starts with recent peer products and competitors, with tailored reference targets and visual priorities for all five page types.
+- Craft checks add locale and query options, greyscale, orphaned Chinese characters and stylesheet-load warnings, while accounting for brand text and UI demos; sequential screenshots wait for animations and detect the end of scrolling.
+- **Pro** · Existing-product reviews distinguish defects, information and interaction issues, and visual gaps before choosing targeted changes or a redesign.
+- **Pro** · The full independent review now uses four questions before final approval of new products or major redesigns, with a new calibration example.
+
 ## v2026.12.17 · 2026-12-17
 
 Each skill now has its own overview and change history. Every skill folder on GitHub has an English and a Chinese README, each repo has a changelog, and every release gets a GitHub Release page. The ai.tianda.studio pack list and account page show what changed per skill.

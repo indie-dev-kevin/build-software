@@ -1,6 +1,9 @@
 /* 设计变量。复制到产品里（设计阶段放 doc/design/tokens.css），规范见 skills/sheji/spec.md。
    名字和刻度不改。标「旋钮」的值每个产品在定风格时定一次。页面和组件只许用这里的变量，不直接写数值。
+   做另一端时在页面根元素切换属性，例如 data-platform="ios"；不要直接覆盖 :root 里的 --fs-*。
    用 Tailwind v4 的项目：把这些值写进 @theme，并用 --color-*: initial 清掉默认色板。 */
+
+/* ---- 全站统一：字体、圆角、中性色、强调色、阴影 ---- */
 :root {
   /* 旋钮 1 字体：西文和数字的字体放最前面，中文用系统字体 */
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
@@ -41,29 +44,7 @@
   --warning: #b45309; --warning-soft: #fff7e6;
   --danger: #dc2626; --danger-soft: #fef2f2;
 
-  /* 间距：只用这些 */
-  --space-2: 2px; --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px; --space-24: 24px;
-  --space-32: 32px; --space-40: 40px; --space-48: 48px; --space-64: 64px; --space-80: 80px; --space-96: 96px;
-
-  /* 字号，舒展档（展示页、阅读页、C 端网页）。行高 = 字号 + 8，大标题收紧 */
-  --fs-caption: 12px; --lh-caption: 20px;
-  --fs-small: 14px;   --lh-small: 22px;
-  --fs-body: 16px;    --lh-body: 24px;
-  --fs-h4: 20px;      --lh-h4: 28px;
-  --fs-h3: 24px;      --lh-h3: 32px;
-  --fs-h2: 32px;      --lh-h2: 40px;
-  --fs-h1: 40px;      --lh-h1: 52px;
-  --fs-display: 56px; --lh-display: 68px; /* 只给展示页，一页一次 */
-  --fs-prose: 17px;   --lh-prose: 1.75;   /* 长文正文 */
-  --measure: 38em;                         /* 长文一行最多 38 个字 */
-
   --fw-regular: 400; --fw-medium: 500; --fw-bold: 600;
-
-  /* 旋钮 6 疏密：控件高度和页面留白 */
-  --control-h: 40px; --control-h-sm: 32px; --control-h-lg: 48px;
-  --container: 1200px;
-  --gutter: var(--space-24);
-  --section: var(--space-96);
 
   /* 阴影三档：贴着的、浮起的、弹出的 */
   --shadow-1: 0 1px 2px rgb(var(--ink-rgb) / 0.06), 0 1px 1px rgb(var(--ink-rgb) / 0.04);
@@ -75,11 +56,47 @@
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* 深色：只改指向，不改名字 */
+[data-theme="dark"] {
+  --ink-rgb: 240 244 250;
+  --bg: #111418; --surface: #181c21;
+  --fill: rgb(var(--ink-rgb) / 0.06); --fill-hover: rgb(var(--ink-rgb) / 0.1);
+  --brand-soft: rgb(var(--ink-rgb) / 0.08);
+  --shadow-1: none; --shadow-2: none; --shadow-3: 0 0 0 1px rgb(var(--ink-rgb) / 0.12);
+}
+
+/* ---- 按端、按类型变：字号档、控件高、留白 ---- */
+:root {
+  /* 间距：只用这些 */
+  --space-2: 2px; --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px; --space-24: 24px;
+  --space-32: 32px; --space-40: 40px; --space-48: 48px; --space-64: 64px; --space-80: 80px; --space-96: 96px;
+
+  /* 字号，舒展档（展示页、阅读页、C 端网页）。行高 = 字号 + 8，大标题收紧 */
+  --fs-caption: 12px; --lh-caption: 20px;
+  --fs-small: 14px;   --lh-small: 22px;
+  --fs-body: 16px;    --lh-body: 24px;
+  --fs-h4: 20px;      --lh-h4: 28px;
+  --lh-lead: 32px;
+  --fs-h3: 24px;      --lh-h3: 32px;
+  --fs-h2: 32px;      --lh-h2: 40px;
+  --fs-h1: 40px;      --lh-h1: 52px;
+  --fs-display: 56px; --lh-display: 68px; /* 只给展示页，一页一次 */
+  --fs-prose: 17px;   --lh-prose: 1.75;   /* 长文正文 */
+  --measure: 38em;                         /* 长文一行最多 38 个字 */
+
+  /* 旋钮 6 疏密：控件高度和页面留白 */
+  --control-h: 40px; --control-h-sm: 32px; --control-h-lg: 48px;
+  --container: 1200px;
+  --gutter: var(--space-24);
+  --section: var(--space-96);
+}
+
 /* 紧凑档（工具、管理后台）：在 <html data-density="compact"> 上打开 */
 [data-density="compact"] {
   --fs-small: 12px; --lh-small: 20px;
   --fs-body: 14px;  --lh-body: 22px;
   --fs-h4: 16px;    --lh-h4: 24px;
+  --lh-lead: 24px;
   --fs-h3: 20px;    --lh-h3: 28px;
   --fs-h2: 24px;    --lh-h2: 32px;
   --fs-h1: 24px;    --lh-h1: 32px;
@@ -93,13 +110,12 @@
   :root { --fs-h2: 24px; --lh-h2: 32px; --fs-h1: 32px; --lh-h1: 40px; --fs-display: 40px; --lh-display: 52px; --gutter: var(--space-20); --section: var(--space-64); --control-h: 44px; }
 }
 
-/* 深色：只改指向，不改名字 */
-[data-theme="dark"] {
-  --ink-rgb: 240 244 250;
-  --bg: #111418; --surface: #181c21;
-  --fill: rgb(var(--ink-rgb) / 0.06); --fill-hover: rgb(var(--ink-rgb) / 0.1);
-  --brand-soft: rgb(var(--ink-rgb) / 0.08);
-  --shadow-1: none; --shadow-2: none; --shadow-3: 0 0 0 1px rgb(var(--ink-rgb) / 0.12);
+/* iPhone 档：在 <html data-platform="ios"> 上打开，以 44px 对应稿件里的 44pt 点击区。 */
+[data-platform="ios"] {
+  --fs-small: 15px; --lh-small: 23px;
+  --fs-body: 17px;  --lh-body: 25px;
+  --fs-h1: 34px;    --lh-h1: 42px;
+  --control-h: 44px; --control-h-sm: 44px; --control-h-lg: 52px;
 }
 
 /* ---- 基础零件：状态要齐 ---- */
@@ -107,12 +123,14 @@
 body { margin: 0; background: var(--bg); color: var(--text-1); font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-sans); -webkit-font-smoothing: antialiased; text-autospace: normal; }
 h1, h2, h3, h4, p, ul, ol, figure { margin: 0; padding: 0; }
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--fw-bold); text-wrap: balance; }
+b, strong { font-weight: var(--fw-bold); }
+p, li, dd { text-wrap: pretty; }
 h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
 h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
 h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
 h4 { font-size: var(--fs-h4); line-height: var(--lh-h4); }
 .display { font-size: var(--fs-display); line-height: var(--lh-display); }
-.lead { font-size: var(--fs-h4); line-height: var(--lh-h4); color: var(--text-2); }
+.lead { font-size: var(--fs-h4); line-height: var(--lh-lead); color: var(--text-2); }
 .small { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-2); }
 .caption { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--text-3); }
 .prose { max-width: var(--measure); font-size: var(--fs-prose); line-height: var(--lh-prose); }

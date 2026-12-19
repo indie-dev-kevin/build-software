@@ -19,7 +19,7 @@ The four Claude Code skills I use to take a software project from the first clie
 | Skill | What it does |
 |---|---|
 | [`xuqiu`](xuqiu/) · spec | Breaks a project down once, before any code: contract feature list + proposal + meeting notes → numbered requirements → PRD, decision log and a structured blueprint (flows, states, fields, permissions, APIs, all with stable anchors) → tickets with assertions → task plan. Later changes edit the docs and the decision log instead of piling up patches. |
-| [`sheji`](sheji/) · design | A fixed design process: brief → live research → two directions to choose from → main page signed off → design spec → the rest of the pages → craft checks and an independent visual review. Includes screenshot and side-by-side scripts. |
+| [`sheji`](sheji/) · design | A design process: brief → interactive layout prototypes → research peers and competitors → high-fidelity style options → main page approved → design spec → the rest of the pages, with craft checks and visual review. Includes screenshot and side-by-side scripts. |
 | [`zhixing`](zhixing/) · build | Runs the tickets and task plan from `xuqiu`. The lead writes acceptance tests first and locks them (they must fail first), a coding agent such as Codex writes the code, the lead verifies and merges, and each phase ends with independent QA. |
 | [`yanshou`](yanshou/) · acceptance | The client logs issues in a shared online sheet (Feishu Sheets by default). AI pulls them, restates each one from its screenshot, triages, fixes in batches, gets an independent review, deploys, and writes one of "fixed / please confirm / not resolved" back to the sheet. |
 
@@ -40,8 +40,8 @@ ask me at most three questions first.
 - **Design:**
   ```text
   /sheji Design the landing page for a booking app for small
-dental clinics. Show me two directions side by side
-before building the page.
+dental clinics. Show me interactive layout prototypes first,
+then high-fidelity style options before building the page.
   ```
 - **Build:**
   ```text
@@ -78,7 +78,7 @@ This repo is the free edition. Each free skill does one complete kind of job on 
 
 | Skill | Free | Pro adds |
 |---|---|---|
-| `sheji` · design | A new product from scratch: brief, two directions to choose from, main page, design spec, the rest of the pages, craft checks and screenshot scripts, static websites | Redesigning or extending an existing product; the full review manual with calibration screenshots; WeChat mini program, RuoYi admin and iPhone (SwiftUI) guides |
+| `sheji` · design | A new product from scratch: brief, interactive layout prototypes, high-fidelity style options, main page, design spec, the rest of the pages, craft checks and screenshot scripts, static websites | Redesigning or extending an existing product; the full review manual with calibration screenshots; WeChat mini program, RuoYi admin and iPhone (SwiftUI) guides |
 | `xuqiu` · spec | One breakdown before coding for small projects (S tier): requirements, PRD, decision log, field SSOT, tickets with assertions, task plan | M and L tiers (flow, state, role, API and integration blueprints, domain ownership, design authority, snapshots, independent review before coding); change management after launch; tidying up an existing project's docs |
 | `zhixing` · build | Tickets one at a time: acceptance tests first and locked, an agent writes the code, the lead verifies, independent QA at the end of each phase | Parallel mode: several tickets in separate git worktrees at once, verified and merged one by one |
 | `yanshou` · acceptance | Everything | Same as free |

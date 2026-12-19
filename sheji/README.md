@@ -2,7 +2,7 @@
 
 # sheji · design
 
-A fixed design process for Claude Code, so AI-made pages stop looking like drafts. It works in five layers: a base spec with real numbers, a principle card per page type, CSS variables that pages must draw from, a script that checks the craft, and a process with two sign-offs (pick a style, approve the main page).
+A fixed design process for Claude Code, so AI-made pages stop looking like drafts. It works in five layers: a base spec with real numbers, a principle card per page type, CSS variables that pages must draw from, a script that checks the craft, and a process with three sign-offs (choose the layout, choose the style, approve the main page).
 
 Part of [build-software](../): spec → **design** → build → acceptance.
 
@@ -18,17 +18,18 @@ Small, named tweaks ("make this button darker") are made directly, without the f
 
 ```text
 /sheji Design the landing page for a booking app for small
-dental clinics. Show me two directions side by side
-before building the page.
+dental clinics. Show me two or three interactive layout prototypes first,
+then high-fidelity style options before building the page.
 ```
 
-The flow: a one-page brief → 5–8 real products as references → two style boards to choose from → the main page, checked and reviewed → `DESIGN.md` and `tokens.css` → the rest of the pages.
+The flow: a one-page brief → interactive layout prototypes → research comparable products and competitors → high-fidelity style options → the main page, checked and reviewed → `DESIGN.md` and `tokens.css` → the rest of the pages.
 
 ## What's in this folder
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The process, step by step (in Chinese) |
+| `SKILL.md` | The design process and quality checks (in Chinese) |
+| `jobs/new.md` | Interactive layouts, style options and final approval for a new product |
 | `spec.md` | Base spec: spacing, type scale, colour roles, radius, shadow, motion and component states, with numbers. Craft only, no style |
 | `types/` | One card per page type (showcase, reading, consumer product, tool, admin): what people come to do, which density, what counts as overdone |
 | `taste.md` | The author's taste, as a starting point to rewrite with your own |
@@ -47,6 +48,14 @@ Needs Node 22+ and a local Chrome, Chromium or Edge for the scripts.
 The free edition designs a new product from scratch, end to end. Pro adds redesigning and extending existing products, the full review manual with calibration screenshots, and guides for WeChat mini programs, RuoYi admin panels and iPhone (SwiftUI). Tianda Pro is ¥9.9, paid once: [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-sheji-pro).
 
 ## Recent changes
+
+**v2026.12.19** · 2026-12-19
+
+- New products now start with interactive layout prototypes, followed by a separate high-fidelity style choice and approval of the complete main page.
+- Style design starts with recent peer products and competitors, with tailored reference targets and visual priorities for all five page types.
+- Craft checks add locale and query options, greyscale, orphaned Chinese characters and stylesheet-load warnings, while accounting for brand text and UI demos; sequential screenshots wait for animations and detect the end of scrolling.
+- **Pro** · Existing-product reviews distinguish defects, information and interaction issues, and visual gaps before choosing targeted changes or a redesign.
+- **Pro** · The full independent review now uses four questions before final approval of new products or major redesigns, with a new calibration example.
 
 **v2026.12.14** · 2026-12-14
 

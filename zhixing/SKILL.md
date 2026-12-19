@@ -5,7 +5,7 @@ description: 软件项目执行（接活流程里需求拆解之后）。触发�
 
 # 执行 /zhixing
 
-> 免费版 v2026.12.17。写着「Pro 版」的部分要开通添达 Pro：https://ai.tianda.studio/me/
+> 免费版 v2026.12.19。写着「Pro 版」的部分要开通添达 Pro：https://ai.tianda.studio/me/
 
 ## 定位工作区
 
