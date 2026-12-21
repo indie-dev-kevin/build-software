@@ -40,7 +40,7 @@
 
 ## 免费版和 Pro
 
-免费版做小项目（S 档）开工前的一次拆解。Pro 加上：M、L 档（流程 / 状态 / 角色 / 接口 / 集成蓝图、领域主权、设计权威、snapshot 基线、开工前独立复核）、上线后的变更管理、老项目整理。添达 Pro 一次 ¥9.9：[ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-xuqiu-pro-zh)。
+免费版做小项目（S 档）开工前的一次拆解。Pro 加上：M、L 档（流程 / 状态 / 角色 / 接口 / 集成蓝图、领域主权、设计权威、snapshot 基线、开工前独立复核）、上线后的变更管理、老项目整理。添达 Pro 一次 ¥99：[ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-xuqiu-pro-zh)。
 
 ## 最近更新
 

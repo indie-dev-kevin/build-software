@@ -35,7 +35,7 @@ Needs Python 3.10+. The Feishu adapter uses the Feishu CLI `lark-cli`; with anot
 
 ## Free and Pro
 
-The free edition is the same as Pro: the skill can't be split without losing the online sheet it depends on. Tianda Pro (¥9.9, paid once) covers it along with every other skill: [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-yanshou-pro).
+The free edition is the same as Pro: the skill can't be split without losing the online sheet it depends on. Tianda Pro (¥99, paid once) covers it along with every other skill: [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-yanshou-pro).
 
 ## Recent changes
 

@@ -45,7 +45,7 @@ Needs Node 22+ and a local Chrome, Chromium or Edge for the scripts.
 
 ## Free and Pro
 
-The free edition designs a new product from scratch, end to end. Pro adds redesigning and extending existing products, the full review manual with calibration screenshots, and guides for WeChat mini programs, RuoYi admin panels and iPhone (SwiftUI). Tianda Pro is ¥9.9, paid once: [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-sheji-pro).
+The free edition designs a new product from scratch, end to end. Pro adds redesigning and extending existing products, the full review manual with calibration screenshots, and guides for WeChat mini programs, RuoYi admin panels and iPhone (SwiftUI). Tianda Pro is ¥99, paid once: [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-sheji-pro).
 
 ## Recent changes
 

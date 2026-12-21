@@ -83,7 +83,7 @@ This repo is the free edition. Each free skill does one complete kind of job on 
 | `zhixing` · build | Tickets one at a time: acceptance tests first and locked, an agent writes the code, the lead verifies, independent QA at the end of each phase | Parallel mode: several tickets in separate git worktrees at once, verified and merged one by one |
 | `yanshou` · acceptance | Everything | Same as free |
 
-**Tianda Pro** is ¥9.9, paid once (WeChat Pay), and covers every skill in both repos, including future releases. Buy it and download the latest Pro edition from your account page at [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=pro-table).
+**Tianda Pro** is ¥99, paid once (WeChat Pay), and covers every skill in both repos, including future releases. Buy it and download the latest Pro edition from your account page at [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=pro-table).
 
 ## How this repo is made
 

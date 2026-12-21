@@ -35,7 +35,7 @@
 
 ## 免费版和 Pro
 
-免费版和 Pro 一样：离开在线表格就用不了，所以没拆。添达 Pro（一次 ¥9.9）包含它和其他全部 Skill：[ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-yanshou-pro-zh)。
+免费版和 Pro 一样：离开在线表格就用不了，所以没拆。添达 Pro（一次 ¥99）包含它和其他全部 Skill：[ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-yanshou-pro-zh)。
 
 ## 最近更新
 

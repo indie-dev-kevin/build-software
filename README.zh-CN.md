@@ -80,7 +80,7 @@
 | `zhixing` · 执行 | 一张张做 ticket：先写验收测试并锁定，执行者写代码，调度者验证，阶段末独立 QA | 并行模式：多张 ticket 在各自的 git worktree 里同时做，逐个验证合并 |
 | `yanshou` · 验收 | 全部 | 和免费版一样 |
 
-**添达 Pro**：¥9.9，一次付清（微信支付），两个仓库的全部 Skill 都包含，以后的新版本也包含。在 [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=pro-table-zh) 开通，开通后在同一页下载最新的 Pro 版。
+**添达 Pro**：¥99，一次付清（微信支付），两个仓库的全部 Skill 都包含，以后的新版本也包含。在 [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=pro-table-zh) 开通，开通后在同一页下载最新的 Pro 版。
 
 ## 这个仓库是怎么来的
 

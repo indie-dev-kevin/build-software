@@ -35,7 +35,7 @@ Needs Python 3.10+ with `pyyaml`, `xuqiu` in the sibling folder (its check scrip
 
 ## Free and Pro
 
-The free edition runs tickets one at a time. Pro adds parallel mode: several tickets in separate git worktrees at once, verified and merged one by one. Tianda Pro is ¥9.9, paid once: [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-zhixing-pro).
+The free edition runs tickets one at a time. Pro adds parallel mode: several tickets in separate git worktrees at once, verified and merged one by one. Tianda Pro is ¥99, paid once: [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-zhixing-pro).
 
 ## Recent changes
 

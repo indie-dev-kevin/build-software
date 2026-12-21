@@ -35,7 +35,7 @@
 
 ## 免费版和 Pro
 
-免费版一张一张做。Pro 加上并行模式：几张票在各自的 git worktree 里同时做，再逐个验证合并。添达 Pro 一次 ¥9.9：[ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-zhixing-pro-zh)。
+免费版一张一张做。Pro 加上并行模式：几张票在各自的 git worktree 里同时做，再逐个验证合并。添达 Pro 一次 ¥99：[ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-zhixing-pro-zh)。
 
 ## 最近更新
 

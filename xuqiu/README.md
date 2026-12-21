@@ -41,7 +41,7 @@ Needs Python 3.10+ with `pyyaml`.
 
 ## Free and Pro
 
-The free edition does the one breakdown for small projects (S tier). Pro adds the M and L tiers (flow, state, role, API and integration blueprints, domain ownership, design authority, snapshots, independent review before coding), change management after launch, and tidying up an existing project's docs. Tianda Pro is ¥9.9, paid once: [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-xuqiu-pro).
+The free edition does the one breakdown for small projects (S tier). Pro adds the M and L tiers (flow, state, role, API and integration blueprints, domain ownership, design authority, snapshots, independent review before coding), change management after launch, and tidying up an existing project's docs. Tianda Pro is ¥99, paid once: [ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-xuqiu-pro).
 
 ## Recent changes
 

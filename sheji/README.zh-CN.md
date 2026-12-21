@@ -44,7 +44,7 @@
 
 ## 免费版和 Pro
 
-免费版能把一个新产品从零设计到底。Pro 加上：已有产品加功能和改版、成套的复核手册和校准图、小程序 / 若依后台 / iPhone（SwiftUI）专项。添达 Pro 一次 ¥9.9：[ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-sheji-pro-zh)。
+免费版能把一个新产品从零设计到底。Pro 加上：已有产品加功能和改版、成套的复核手册和校准图、小程序 / 若依后台 / iPhone（SwiftUI）专项。添达 Pro 一次 ¥99：[ai.tianda.studio/me](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=skill-sheji-pro-zh)。
 
 ## 最近更新
 
