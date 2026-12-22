@@ -4,6 +4,10 @@
 
 每个版本改了什么，新的在上面。标 **Pro** 的只在 Pro 版里有（[添达 Pro](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=changelog-pro-zh)），其余这个仓库里都有。
 
+## v2026.12.22.3 · 2026-12-22
+
+公开仓库说明补充主控不默认用 Claude（防封号，理解力强能派活即可）与 Windows 环境使用提示（建议 WSL2，暂不做原生适配）。
+
 ## v2026.12.22.2 · 2026-12-22
 
 这个仓库里的 Skill 没有变化。
