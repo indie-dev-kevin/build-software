@@ -4,6 +4,10 @@
 
 What changed in each release, newest first. Items marked **Pro** are only in the Pro edition ([Tianda Pro](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=changelog-pro)); everything else is in this repo too.
 
+## v2026.12.22.2 · 2026-12-22
+
+Nothing changed in this repo's skills.
+
 ## v2026.12.20 · 2026-12-20
 
 Updated the Tianda Pro price in public repository READMEs to ¥99.

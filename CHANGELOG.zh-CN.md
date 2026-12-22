@@ -4,6 +4,10 @@
 
 每个版本改了什么，新的在上面。标 **Pro** 的只在 Pro 版里有（[添达 Pro](https://ai.tianda.studio/me/?utm_source=github&utm_medium=readme&utm_campaign=build-software&utm_content=changelog-pro-zh)），其余这个仓库里都有。
 
+## v2026.12.22.2 · 2026-12-22
+
+这个仓库里的 Skill 没有变化。
+
 ## v2026.12.20 · 2026-12-20
 
 同步公开仓库说明中的添达 Pro 价格为最新价格（¥99）。
